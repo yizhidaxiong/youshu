@@ -14,7 +14,7 @@ window.YOUSHU_SITE = {
       name: 'YouShu-Setup-1.2.0.exe',
       label: 'Windows 安装包',
       size: '约 79 MB',
-      raw: 'https://raw.githubusercontent.com/yizhidaxiong/youshu/main/downloads/YouShu-Setup-1.2.0.exe',
+      raw: 'https://github.com/yizhidaxiong/youshu/releases/download/v1.2.0/YouShu-Setup-1.2.0.exe',
       sha256: '85edfc9b334f5595f0fd04d787c8cc7941b731977bfec2017e4de38a7107a97c'
     },
     android: {
