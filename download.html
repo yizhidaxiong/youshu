@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载应用 · 有数 · 撸货记账</title>
+<meta name="description" content="下载有数 · 撸货记账 v1.2：提供夸克网盘与 GitHub 直链两种下载入口，支持 Windows 与 Android，用户可自由选择。">
+<meta name="theme-color" content="#f6f8fc">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="有数首页">
+      <img class="brand-logo" src="assets/logo.png" alt="有数">
+      <span class="brand-text"><span class="brand-name">有数</span><span class="brand-sub">撸货记账</span></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="experience.html">应用体验</a>
+      <a href="download.html" class="active">下载应用</a>
+      <a href="https://github.com/yizhidaxiong/youshu" data-repo-url target="_blank" rel="noopener">GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="experience.html">先体验一下</a>
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu">
+  <a href="index.html">首页</a>
+  <a href="experience.html">应用体验</a>
+  <a href="download.html" class="active">下载应用</a>
+  <a href="https://github.com/yizhidaxiong/youshu" data-repo-url target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+</div>
+
+<main class="download-main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">下载应用</span>
+      <h1>选择你喜欢的方式，把「有数」装进设备</h1>
+      <p>同时提供 <b>夸克网盘</b> 与 <b>GitHub 直链</b> 两个下载入口，Windows 安装包与 Android 安装包内容完全一致，按你的网络环境自由选择即可。</p>
+      <div class="page-meta">
+        <span class="pill"><span class="dot"></span> 当前版本 <span data-version>v1.2</span></span>
+        <span class="pill">更新日期 <span data-release-date>2026-12-26</span></span>
+        <span class="pill">支持 Windows 10/11 64 位 · Android 8.0+</span>
+        <span class="pill">约 80 MB / 约 6 MB</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" aria-label="下载入口">
+    <div class="source-grid">
+      <article class="source-card quark" data-reveal>
+        <div class="source-head">
+          <div class="source-logo quark">夸克</div>
+          <div>
+            <h2>夸克网盘</h2>
+            <p>国内网络访问更稳定，适合手机与电脑直接转存</p>
+          </div>
+        </div>
+        <p class="source-desc">夸克网盘入口包含 Windows 安装包与 Android 安装包，点击后前往分享页面保存或下载。若分享链接需要提取码，可在页面内直接复制。</p>
+        <div class="source-actions">
+          <a class="btn btn-primary btn-lg" href="#" data-quark rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 19h16"/></svg>
+            前往夸克网盘下载
+          </a>
+          <p class="quark-note" data-quark-code-wrap hidden>提取码：<span class="code-inline" data-quark-code></span> <button type="button" class="btn btn-outline btn-sm" data-copy="" data-quark-copy>复制提取码</button></p>
+          <p class="quark-note" data-quark-url-note hidden>点击上方按钮将打开夸克网盘分享页，无需提取码；若链接失效，请改用右侧 GitHub 直链。</p>
+          <p class="quark-note" data-quark-empty>夸克网盘分享链接尚未配置，请直接使用右侧 GitHub 直链下载。</p>
+        </div>
+      </article>
+
+      <article class="source-card github" data-reveal>
+        <div class="source-head">
+          <div class="source-logo gh">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+          </div>
+          <div>
+            <h2>GitHub 直链</h2>
+            <p>文件直链下载，不经过网盘，支持断点续传工具</p>
+          </div>
+        </div>
+        <p class="source-desc">下方按钮直接指向 GitHub 仓库中已上传的安装包文件（raw 直链），点击即可开始下载，不需要先打开仓库主页寻找文件。</p>
+        <div class="source-actions">
+          <a class="dl-row" href="https://raw.githubusercontent.com/yizhidaxiong/youshu/main/downloads/YouShu-Setup-1.2.0.exe" data-file="windows" download>
+            <span class="dl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+            <span class="dl-meta"><b>Windows 安装包</b><small><span data-file-name="windows">YouShu-Setup-1.2.0.exe</span> · <span data-file-size="windows">约 80 MB</span></small></span>
+            <span class="dl-go">下载 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l4-4m-4 4l-4-4M5 20h14"/></svg></span>
+          </a>
+          <a class="dl-row" href="https://raw.githubusercontent.com/yizhidaxiong/youshu/main/downloads/YouShu-Android-1.2.0.apk" data-file="android" download>
+            <span class="dl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/></svg></span>
+            <span class="dl-meta"><b>Android 安装包</b><small><span data-file-name="android">YouShu-Android-1.2.0.apk</span> · <span data-file-size="android">约 6 MB</span></small></span>
+            <span class="dl-go">下载 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l4-4m-4 4l-4-4M5 20h14"/></svg></span>
+          </a>
+          <a class="btn btn-outline" href="https://github.com/yizhidaxiong/youshu" data-repo-url target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+            查看 GitHub 仓库源码
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <div class="demo-callout" data-reveal>
+      <div>
+        <b>⚠️ 在线版不会保存数据</b>
+        <span>网页体验版仅用于快速了解界面与功能，刷新或关闭页面后数据可能丢失。</span>
+      </div>
+      <a class="btn btn-dark" href="experience.html">前往网页体验版 →</a>
+    </div>
+
+    <div class="download-extra">
+      <div class="info-card" data-reveal>
+        <h3>安装与使用说明</h3>
+        <ul class="spec-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><b>Windows 10 / 11（64 位）</b>：下载 <span data-file-name="windows">YouShu-Setup-1.2.0.exe</span> 后双击安装，按提示选择安装目录即可。首次启动会展示用户协议与新手引导。</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/></svg><span><b>Android 8.0 及以上</b>：下载 APK 后允许浏览器或文件管理器「安装未知来源应用」，安装完成即可使用。</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>数据安全</b>：首次启动请按引导创建本机密码；应用内「设置与数据」可导出 JSON 备份。忘记密码重置会清除全部本机数据，请务必提前备份。</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0 1 12-4l2 2M19 12a7 7 0 0 1-12 4l-2-2"/><path d="M19 5v5h-5M5 19v-5h5"/></svg><span><b>自动更新检测</b>：应用启动后会自动读取 GitHub 仓库中的版本信息；发现新版本时在应用内推送更新提示，并引导你回到本下载页。</span></li>
+        </ul>
+      </div>
+      <div class="info-card" data-reveal>
+        <h3>文件校验（SHA-256）</h3>
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);line-height:1.75">下载完成后可核对文件指纹，确认安装包与官方发布一致。</p>
+        <b style="font-size:13px">Windows · <span data-file-name="windows">YouShu-Setup-1.2.0.exe</span></b>
+        <div class="hash-box"><span data-file-sha="windows">PENDING</span></div>
+        <b style="font-size:13px">Android · <span data-file-name="android">YouShu-Android-1.2.0.apk</span></b>
+        <div class="hash-box"><span data-file-sha="android">PENDING</span></div>
+        <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7">GitHub 直链示例：<span class="code-inline">raw.githubusercontent.com/yizhidaxiong/youshu/main/downloads/</span></p>
+      </div>
+    </div>
+
+    <div class="faq" data-reveal>
+      <h3 style="font-size:20px;margin:36px 0 4px;font-weight:800">下载常见问题</h3>
+      <details open>
+        <summary>夸克网盘和 GitHub 直链应该选哪个？</summary>
+        <p>两者提供的安装包内容完全一致。如果你日常使用夸克网盘、或 GitHub 访问较慢，可以选择夸克网盘；如果你希望直接下载文件、或需要核对文件指纹，建议使用 GitHub 直链。</p>
+      </details>
+      <details>
+        <summary>Windows 安装时提示「未知发布者」怎么办？</summary>
+        <p>个人开发的桌面工具未购买代码签名证书，Windows SmartScreen 可能提示未知发布者。请确认安装包来自本下载页或官方 GitHub 仓库，并可先核对上方的 SHA-256 指纹，再选择「更多信息 → 仍要运行」。</p>
+      </details>
+      <details>
+        <summary>应用会收集或上传我的账本数据吗？</summary>
+        <p>不会。有数的账本、库存照片与客户信息只保存在本机；仅在主动使用物流查询、在线文档、财经速递、每日一言或检查更新时，才会向对应第三方服务发起必要的网络请求，且不会携带账本内容。</p>
+      </details>
+      <details>
+        <summary>忘记密码怎么办？会不会丢失数据？</summary>
+        <p>重置密码会永久清除本机的全部用户数据（包括账户、买入、卖出、库存、售价、图片、设置与桌面端自动备份），以保证数据安全。重置前应用会明确提示并需要勾选确认，建议定期导出 JSON 备份。</p>
+      </details>
+      <details>
+        <summary>新版本什么时候推送？</summary>
+        <p>每次启动应用后，它会自动读取 GitHub 仓库中的版本信息。检测到更高版本时，应用内会弹出更新内容与「前往下载页」按钮；你也可以在「设置与数据 → 关于与更新」中手动检查。</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand"><img src="assets/logo.png" alt="有数">有数 · 撸货记账</div>
+        <p class="footer-desc">进出一笔，心中有数。纯本地运行的进销存记账工具，帮助撸货、囤货与副业出货的朋友把账算明白。</p>
+        <a class="footer-sponsor" href="https://ifdian.net/a/NGStudio" data-sponsor-url target="_blank" rel="noopener">❤ 赞助作者</a>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="index.html">首页</a>
+        <a href="experience.html">应用体验</a>
+        <a href="download.html">下载应用</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源</h4>
+        <a href="https://github.com/yizhidaxiong/youshu" data-repo-url target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/yizhidaxiong/youshu/blob/main/README.md" target="_blank" rel="noopener">软件介绍</a>
+        <a href="https://github.com/yizhidaxiong/youshu/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">功能说明</a>
+        <a href="https://github.com/yizhidaxiong/youshu/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
+      </div>
+      <div class="footer-col">
+        <h4>支持</h4>
+        <a href="https://github.com/yizhidaxiong/youshu/issues" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://ifdian.net/a/NGStudio" data-sponsor-url target="_blank" rel="noopener">爱发电赞助</a>
+        <a href="experience.html#notice">在线版说明</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 有数（MYS）版权所有 · 当前版本 <span data-version>v1.2</span> · 字体：MiSans（小米）</span>
+      <span>Windows · Android · 网页体验版</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="site-dialog" class="site-dialog">
+  <div class="site-dialog-inner">
+    <h3 data-dialog-title>提示</h3>
+    <p data-dialog-text></p>
+    <div class="dialog-actions">
+      <span data-dialog-extra></span>
+      <button type="button" class="btn btn-outline btn-sm" data-dialog-close>知道了</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

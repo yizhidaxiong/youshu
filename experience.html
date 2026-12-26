@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>应用体验 · 有数 · 撸货记账（网页体验版）</title>
+<meta name="description" content="有数 · 网页体验版：无需安装即可体验买入、卖出、库存、分享小卡片与行情功能。请注意：在线版不会保存数据。">
+<meta name="theme-color" content="#fff3df">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="demo-page">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="有数首页">
+      <img class="brand-logo" src="assets/logo.png" alt="有数">
+      <span class="brand-text"><span class="brand-name">有数</span><span class="brand-sub">撸货记账</span></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="experience.html" class="active">应用体验</a>
+      <a href="download.html">下载应用</a>
+      <a href="https://github.com/yizhidaxiong/youshu" data-repo-url target="_blank" rel="noopener">GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="download.html">下载客户端</a>
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu">
+  <a href="index.html">首页</a>
+  <a href="experience.html" class="active">应用体验</a>
+  <a href="download.html">下载应用</a>
+  <a href="https://github.com/yizhidaxiong/youshu" data-repo-url target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+</div>
+
+<section id="notice" class="demo-warning" role="alert">
+  <div class="container demo-warning-inner">
+    <div class="warn-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 9v5M12 17h.01"/></svg>
+    </div>
+    <div>
+      <strong>在线版不会保存数据</strong>
+      <span>网页体验版仅用于快速了解界面与功能，数据只存在于当前页面内存中，刷新或关闭页面即会丢失，也无法导出保留。请下载 Windows / Android 客户端用于正式记账。</span>
+    </div>
+    <a class="btn btn-dark btn-sm" href="download.html">下载客户端 →</a>
+  </div>
+</section>
+
+<main>
+  <section class="container">
+    <div class="demo-toolbar">
+      <div class="demo-title">
+        <img src="assets/logo.png" alt="">
+        <div><b>有数 · 网页体验版</b><small>完整功能演示 · <span data-version>v1.2</span> · 无需安装</small></div>
+      </div>
+      <a class="btn btn-outline btn-sm" href="demo/index.html" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+        新窗口打开
+      </a>
+      <a class="btn btn-primary btn-sm" href="download.html">下载正式版</a>
+    </div>
+  </section>
+
+  <section class="container demo-frame-wrap">
+    <div class="demo-frame">
+      <div class="demo-frame-head">
+        <i></i><i></i><i></i>
+        <span style="margin-left:8px">有数 · 网页体验版（在线版不会保存数据）</span>
+      </div>
+      <iframe src="demo/index.html" title="有数 · 网页体验版" loading="eager" allow="clipboard-write"></iframe>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="demo-notes">
+      <div class="demo-note" data-reveal>
+        <h3>🚫 在线版不会保存数据</h3>
+        <p>网页体验版不会持久化账本数据。刷新、关闭标签页或新窗口打开后，你录入的买入、卖出与库存都会消失，请勿在体验版中记录真实账目。</p>
+      </div>
+      <div class="demo-note" data-reveal>
+        <h3>💾 正式版才有的能力</h3>
+        <p>Windows 与 Android 客户端支持本地持久保存、JSON 备份与恢复、库存图片上传、自定义照片文件夹、本机密码锁定、分享卡片保存到相册与自动更新检测。</p>
+      </div>
+      <div class="demo-note" data-reveal>
+        <h3>📱 手机上体验更好</h3>
+        <p>网页体验版同样适配手机屏幕。若在微信等内置浏览器中无法完整操作，可点击「新窗口打开」在系统浏览器中查看，或直接下载 Android 安装包。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand"><img src="assets/logo.png" alt="有数">有数 · 撸货记账</div>
+        <p class="footer-desc">进出一笔，心中有数。纯本地运行的进销存记账工具，帮助撸货、囤货与副业出货的朋友把账算明白。</p>
+        <a class="footer-sponsor" href="https://ifdian.net/a/NGStudio" data-sponsor-url target="_blank" rel="noopener">❤ 赞助作者</a>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="index.html">首页</a>
+        <a href="experience.html">应用体验</a>
+        <a href="download.html">下载应用</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源</h4>
+        <a href="https://github.com/yizhidaxiong/youshu" data-repo-url target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/yizhidaxiong/youshu/blob/main/README.md" target="_blank" rel="noopener">软件介绍</a>
+        <a href="https://github.com/yizhidaxiong/youshu/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">功能说明</a>
+        <a href="https://github.com/yizhidaxiong/youshu/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
+      </div>
+      <div class="footer-col">
+        <h4>支持</h4>
+        <a href="https://github.com/yizhidaxiong/youshu/issues" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://ifdian.net/a/NGStudio" data-sponsor-url target="_blank" rel="noopener">爱发电赞助</a>
+        <a href="experience.html#notice">在线版说明</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 有数（MYS）版权所有 · 当前版本 <span data-version>v1.2</span> · 字体：MiSans（小米）</span>
+      <span>Windows · Android · 网页体验版</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

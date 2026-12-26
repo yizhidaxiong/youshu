@@ -1,0 +1,16 @@
+{
+  "name": "youshu-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "有数 · 撸货记账 安卓应用（Capacitor WebView 壳）",
+  "scripts": {
+    "add": "cap add android",
+    "sync": "cap sync android",
+    "build": "cap sync android && cd android && gradlew assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/android": "^6.2.0"
+  }
+}

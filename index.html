@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有数 · 撸货记账 —— 每一笔进货出货，都心中有数</title>
+<meta name="description" content="有数是一款纯本地运行的撸货记账工具：买入、卖出、利润、库存、自定义售价、分享小卡片、行情在线表格、物流查询一站搞定。支持 Windows、Android 与网页体验版。">
+<meta name="theme-color" content="#f6f8fc">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="有数首页">
+      <img class="brand-logo" src="assets/logo.png" alt="有数">
+      <span class="brand-text"><span class="brand-name">有数</span><span class="brand-sub">撸货记账</span></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html" class="active">首页</a>
+      <a href="experience.html">应用体验</a>
+      <a href="download.html">下载应用</a>
+      <a href="https://github.com/yizhidaxiong/youshu" data-repo-url target="_blank" rel="noopener">GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="download.html">下载客户端</a>
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu">
+  <a href="index.html" class="active">首页</a>
+  <a href="experience.html">应用体验</a>
+  <a href="download.html">下载应用</a>
+  <a href="https://github.com/yizhidaxiong/youshu" data-repo-url target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="dot"></span> <span data-version>v1.2</span> 正式发布 · Windows / Android / 网页体验版</div>
+        <h1>每一笔进货出货，<br>都<span class="grad">心中有数</span>。</h1>
+        <p class="hero-lead">有数是一款为撸货、囤货与副业出货准备的轻量账本。买入成本、卖出利润、库存售价、物流单号和档口行情，都在一个干净的应用里完成。<b>数据只保存在你的设备上。</b></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="experience.html">前往体验
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-outline btn-lg" href="download.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 19h16"/></svg>
+            下载客户端
+          </a>
+        </div>
+        <div class="hero-trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg> 纯本地运行</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg> 无需注册账号</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/></svg> 一键导出备份</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="app-window">
+          <div class="app-window-bar"><i></i><i></i><i></i><span>有数 · 首页仪表盘</span></div>
+          <img src="assets/screenshots/app-dashboard.png" alt="有数桌面端首页仪表盘" width="1440" height="1000">
+        </div>
+        <div class="float-card float-a">
+          <span class="fc-ico">📈</span>
+          <span>本月利润 ¥2,946<small>近 8 个月走势一目了然</small></span>
+        </div>
+        <div class="float-card float-b">
+          <span class="fc-ico">▣</span>
+          <span>库存 14 件<small>预计售价 ¥42,191</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fact-strip">
+    <div class="container">
+      <div class="fact-grid">
+        <div class="fact" data-reveal><b>3 端可用</b><span>Windows 桌面端 · Android · 网页体验版</span></div>
+        <div class="fact" data-reveal><b>0 云端上传</b><span>账本与库存图片只留在本机</span></div>
+        <div class="fact" data-reveal><b>4 位密码即可锁定</b><span>随机盐 + SHA-256，一键锁定应用</span></div>
+        <div class="fact" data-reveal><b>持续更新</b><span>应用内自动检测 GitHub 新版本</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">核心功能</span>
+        <h2>为撸货与囤货而生的轻量账本</h2>
+        <p>不堆砌复杂财务概念，只记录每一批货从下单到出货的真实过程：花了多少、卖了多少、还剩多少、该卖多少。</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature" data-reveal>
+          <div class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 3h3l2 13"/></svg></div>
+          <h3>买入入库记录</h3>
+          <p>记录商品、规格、数量、单价、平台与日期；支持一单多包裹快递单号和「在途 / 已入库」状态流转。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/><path d="M3 19h18"/></svg></div>
+          <h3>卖出与利润统计</h3>
+          <p>按批次部分卖出，自动计算销售金额、对应成本、净利润与回款状态，首页走势一眼看清。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>库存大图 / 标签视图</h3>
+          <p>自动汇总还有剩余的买入商品，大图卡片或紧凑标签随你切换，库存数量与成本价值实时更新。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v4H4zM4 13h7v6H4zM15 13h5v3h-5zM15 19h5"/></svg></div>
+          <h3>自定义售价 · 分享小卡片</h3>
+          <p>给每件库存设置售价，一键生成带商品图、价格与数量的分享卡片，保存后即可发给好友或群聊。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+          <h3>行情在线表格</h3>
+          <p>自行导入档口分享的腾讯文档、WPS 云文档链接，小卡片展示，点击即可在应用内全屏查看。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+          <h3>快递识别与物流查询</h3>
+          <p>填入快递单号自动匹配快递公司，一键查询物流轨迹；出货单号与入库单号自动核对，防止串单。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h4l2-4 4 9 2-5h4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
+          <h3>财经速递 · 每日一言</h3>
+          <p>首页每日一言来自 hitokoto，财经速递通过免费公开接口获取市场资讯，行情参考价支持自定义涨跌。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>本机密码 · 数据安全</h3>
+          <p>随机盐 + SHA-256 保存密码，Ctrl+Shift+L 一键锁定；忘记密码重置前会明确提示并清除全部本机数据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section showcase">
+    <div class="container">
+      <div class="showcase-row">
+        <div class="showcase-copy" data-reveal>
+          <span class="eyebrow">库存管理</span>
+          <h3>还剩什么、卖多少，一眼看清</h3>
+          <p>系统按买入批次自动计算剩余库存，卖出多少就扣减多少。你可以给每件库存上传实拍图、设置自定义售价，并直接生成可分享的商品小卡片。</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg>大图模式与标签视图自由切换，手机端卡片自适应</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg>自定义售价并统计预计售价，不自动写入卖出记录</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg>一键生成 800×1060 分享小卡片，保存到相册或下载</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg>Windows 桌面版可自定义照片存储文件夹，自动迁移已有图片</li>
+          </ul>
+          <div class="tag-row"><span class="tag">图片自动压缩</span><span class="tag">不占本地存储</span><span class="tag">自定义文件夹</span><span class="tag">分享卡片</span></div>
+        </div>
+        <div data-reveal>
+          <div class="shot-frame"><img src="assets/screenshots/app-stock.png" alt="有数库存管理界面" width="1440" height="1000" loading="lazy"></div>
+          <div class="shot-caption">库存管理 · 大图模式（桌面端）</div>
+        </div>
+      </div>
+
+      <div class="showcase-row reverse">
+        <div class="showcase-copy" data-reveal>
+          <span class="eyebrow">移动端体验</span>
+          <h3>手机上也能顺手记账，随时分享库存</h3>
+          <p>Android 版与网页版采用同一套响应式界面：抽屉式导航、卡片式布局、底部安全区适配。进货时随手记一笔，出货时直接生成分享卡片发给客户。</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg>Android 安装包与 Windows 桌面端数据格式完全一致</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg>支持 JSON 备份导入导出与 CSV 表格批量导入</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg>移动端一键保存分享卡片到相册</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Android 8.0+</span><span class="tag">响应式</span><span class="tag">分享到相册</span></div>
+        </div>
+        <div class="phone-shot" data-reveal>
+          <div class="shot-frame"><img src="assets/screenshots/app-mobile.png" alt="有数移动端库存界面" width="470" height="868" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section privacy">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">隐私与安全</span>
+        <h2>你的账本，只属于你</h2>
+        <p>有数不设云端账号，也不会上传你的交易记录、客户信息或库存照片。所有核心数据都保存在当前设备本地，由你掌握备份与清除的主动权。</p>
+      </div>
+      <div class="privacy-grid">
+        <div class="privacy-card" data-reveal>
+          <div class="pc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>本地存储</h3>
+          <p>买入、卖出、库存、售价、设置保存在设备本地；桌面版额外写入应用私有备份目录，最多保留 20 份。</p>
+        </div>
+        <div class="privacy-card" data-reveal>
+          <div class="pc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>密码哈希保存</h3>
+          <p>本机用户密码使用随机盐 + SHA-256 哈希保存，不保存明文；Ctrl+Shift+L 或右上角按钮即可一键锁定。</p>
+        </div>
+        <div class="privacy-card" data-reveal>
+          <div class="pc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0 1 12-4l2 2M19 12a7 7 0 0 1-12 4l-2-2"/><path d="M19 5v5h-5M5 19v-5h5"/></svg></div>
+          <h3>重置即彻底清除</h3>
+          <p>忘记密码时，重置前会明确告知并二次确认，随后清除账户、账本、图片、设置，以及桌面端自动备份和照片文件夹中的本应用文件。</p>
+        </div>
+        <div class="privacy-card" data-reveal>
+          <div class="pc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14"/></svg></div>
+          <h3>更新检测不携带账本</h3>
+          <p>检查更新仅向 GitHub 请求公开的版本信息，不发送任何账本数据；发现新版本会在应用内推送并引导前往下载页。</p>
+        </div>
+      </div>
+      <div class="privacy-note" data-reveal><b>联网说明：</b>仅当你主动使用物流查询、在线文档、财经速递、首页一言或检查更新时，应用才会向对应的第三方服务发起请求；账本内容始终不会离开你的设备。网页体验版运行在浏览器本地存储中，刷新或关闭页面后数据可能丢失，请下载客户端用于正式记账。</div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">三步开始</span>
+        <h2>下载、创建本机账户、开始记账</h2>
+        <p>没有注册流程，也无需联网登录。安装后按首次引导操作，一分钟内就能记下第一笔货。</p>
+      </div>
+      <div class="steps">
+        <div class="step" data-reveal>
+          <div class="step-num">1</div>
+          <h3>选择适合你的版本</h3>
+          <p>Windows 桌面端适合日常批量记账；Android 版适合随身记录与相册分享；也可以先在 <a href="experience.html" style="color:var(--brand);font-weight:700">网页体验版</a> 直接试用。</p>
+        </div>
+        <div class="step" data-reveal>
+          <div class="step-num">2</div>
+          <h3>创建本机用户与密码</h3>
+          <p>按引导创建至少 4 位的本机密码，密码以随机盐 + SHA-256 保存。之后每次打开或一键锁定后，都需要输入密码解锁。</p>
+        </div>
+        <div class="step" data-reveal>
+          <div class="step-num">3</div>
+          <h3>录入货物并定期备份</h3>
+          <p>在「买入管理」录入订单，卖出后自动扣减库存；定期点击<b>导出备份</b>保存 JSON，换设备时一键导入恢复。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-box" data-reveal>
+        <div>
+          <h2>先体验，再决定。</h2>
+          <p>网页体验版无需安装，打开浏览器即可感受完整功能（在线版不会保存数据）。如果需要长期记账、保存库存照片与分享卡片，请下载 Windows 或 Android 客户端。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light btn-lg" href="experience.html">前往体验</a>
+          <a class="btn btn-ghost btn-lg" href="download.html">下载客户端</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand"><img src="assets/logo.png" alt="有数">有数 · 撸货记账</div>
+        <p class="footer-desc">进出一笔，心中有数。纯本地运行的进销存记账工具，帮助撸货、囤货与副业出货的朋友把账算明白。</p>
+        <a class="footer-sponsor" href="https://ifdian.net/a/NGStudio" data-sponsor-url target="_blank" rel="noopener">❤ 赞助作者</a>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="index.html">首页</a>
+        <a href="experience.html">应用体验</a>
+        <a href="download.html">下载应用</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源</h4>
+        <a href="https://github.com/yizhidaxiong/youshu" data-repo-url target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/yizhidaxiong/youshu/blob/main/README.md" target="_blank" rel="noopener">软件介绍</a>
+        <a href="https://github.com/yizhidaxiong/youshu/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">功能说明</a>
+        <a href="https://github.com/yizhidaxiong/youshu/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
+      </div>
+      <div class="footer-col">
+        <h4>支持</h4>
+        <a href="https://github.com/yizhidaxiong/youshu/issues" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://ifdian.net/a/NGStudio" data-sponsor-url target="_blank" rel="noopener">爱发电赞助</a>
+        <a href="experience.html#notice">在线版说明</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 有数（MYS）版权所有 · 当前版本 <span data-version>v1.2</span> · 字体：MiSans（小米）</span>
+      <span>Windows · Android · 网页体验版</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

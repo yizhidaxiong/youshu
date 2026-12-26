@@ -1,0 +1,9 @@
+{
+  "appId": "com.youshu.ledger",
+  "appName": "有数",
+  "webDir": "www",
+  "loggingBehavior": "none",
+  "android": {
+    "allowMixedContent": false
+  }
+}
