@@ -112,7 +112,21 @@ wb(os.path.join(ROOT, "tools", ".logo192.png"), data["logo192"])
 wb(os.path.join(ROOT, "tools", ".logo512.png"), data["logo512"])
 wb(os.path.join(ROOT, "desktop", "icon.ico"), data["ico"])
 for k, v in data.items():
-    if k.startswith("android/"):
-        wb(os.path.join(AND, k[len("android/"):]), v)
-        print("  wrote", k[len("android/"):])
+    if not k.startswith("android/"):
+        continue
+    rel = k[len("android/"):]
+    # 自适应图标前景层与启动页图不再由 Canvas 满版绘制（那样会被 72dp 遮罩裁切、启动图被拉伸），
+    # 统一交给 tools/gen_android_icons.py：从 logo.png 抠出白色前景放进 66dp 安全区，并生成 splash_logo。
+    if "ic_launcher_foreground" in rel or rel.endswith("splash.png"):
+        continue
+    wb(os.path.join(AND, rel), v)
+    print("  wrote", rel)
+
+# 重新生成自适应前景 / 启动页图标（需要 Pillow + numpy）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import gen_android_icons
+    gen_android_icons.main()
+except Exception as ex:
+    print("gen_android_icons skipped:", ex)
 print("DONE")

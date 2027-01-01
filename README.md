@@ -7,7 +7,7 @@
 - 官网（GitHub Pages）：<https://yizhidaxiong.github.io/youshu/>
 - 网页体验版：<https://yizhidaxiong.github.io/youshu/experience.html>
 - 下载页：<https://yizhidaxiong.github.io/youshu/download.html>
-- 当前版本：**v1.2**（1.2.0） · 2026-12-26
+- 当前版本：**v1.2**（1.2.0） · 2027-01-01（Android 显示适配修订）
 
 > **在线版不会保存数据。** 网页体验版仅用于快速了解界面与功能，刷新或关闭页面后数据会丢失。正式记账请下载 Windows / Android 客户端，并定期导出 JSON 备份。
 
@@ -34,7 +34,7 @@
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
 | Windows 10/11 64 位 | [`YouShu-Setup-1.2.0.exe`](https://github.com/yizhidaxiong/youshu/releases/download/v1.2.0/YouShu-Setup-1.2.0.exe) | NSIS 安装包，可选安装目录，创建桌面快捷方式；作为 Release `v1.2.0` 附件发布 |
-| Android 8.0+ | [`downloads/YouShu-Android-1.2.0.apk`](downloads/YouShu-Android-1.2.0.apk) | 支持相册保存分享卡片、外链打开在线文档 |
+| Android 8.0+ | [`downloads/YouShu-Android-1.2.0.apk`](downloads/YouShu-Android-1.2.0.apk) | 支持相册保存分享卡片、外链打开在线文档；2027-01-01 显示适配修订包（约 4.8 MB），同步作为 Release `v1.2.0` 附件发布 |
 | 网页体验版 | [`demo/index.html`](demo/index.html) | 免安装，在线版不会保存数据 |
 
 GitHub 文件直链（点击即下载，不是仓库主页）：
@@ -42,8 +42,9 @@ GitHub 文件直链（点击即下载，不是仓库主页）：
 - 夸克网盘：<https://pan.quark.cn/s/4c77bb158a7e>（无需提取码）
 - Windows（Release 附件）：`https://github.com/yizhidaxiong/youshu/releases/download/v1.2.0/YouShu-Setup-1.2.0.exe`
 - Android（仓库 raw 直链）：`https://raw.githubusercontent.com/yizhidaxiong/youshu/main/downloads/YouShu-Android-1.2.0.apk`
+- Android（Release 附件，与 raw 直链同一文件）：`https://github.com/yizhidaxiong/youshu/releases/download/v1.2.0/YouShu-Android-1.2.0.apk`
 
-> Windows 安装包约 80 MB，超过 GitHub Git 数据接口对单文件大小的限制，因此以 Release 附件形式上传；Android 安装包与全部源码直接存放在仓库中。
+> Windows 安装包约 80 MB，超过 GitHub Git 数据接口对单文件大小的限制，因此以 Release 附件形式上传；Android 安装包与全部源码直接存放在仓库中，并在 Release `v1.2.0` 上传同一份附件作为备用入口。
 
 SHA-256 校验值见下载页与 [`assets/config.js`](assets/config.js)。
 
@@ -105,6 +106,7 @@ SHA-256 校验值见下载页与 [`assets/config.js`](assets/config.js)。
 - 同一版本只自动提醒一次，可在「设置与数据 → 关于与更新」或页脚「检查更新」手动检查；
 - 检查更新只请求 GitHub 公开的版本信息，不携带任何账本数据；
 - 请前往下载页选择夸克网盘或 GitHub 直链下载新版本。
+- **同版本号的修订包**（例如 2027-01-01 的 Android 显示适配修订，版本仍为 1.2.0）不会触发自动更新提示，请直接到下载页重新下载覆盖安装；覆盖安装会保留本机数据与登录状态。
 
 ### 9. 备份与迁移
 
@@ -130,7 +132,7 @@ SHA-256 校验值见下载页与 [`assets/config.js`](assets/config.js)。
 │  └─ screenshots/            应用展示截图
 ├─ demo/index.html            网页体验版（在线版不会保存数据）
 ├─ downloads/
-│  └─ YouShu-Android-1.2.0.apk Android 安装包（Windows 安装包见 Releases v1.2.0 附件）
+│  └─ YouShu-Android-1.2.0.apk Android 安装包（同时作为 Releases v1.2.0 附件；Windows 安装包见 Releases v1.2.0 附件）
 ├─ version.json               应用更新检测数据源
 ├─ docs/
 │  ├─ GUIDE.md                详细功能说明与使用教程
@@ -185,12 +187,14 @@ cd android
 
 产物位于 `android/app/build/outputs/apk/debug/app-debug.apk`，复制并重命名为 `downloads/YouShu-Android-1.2.0.apk`。
 
+Android 端显示适配要点（v1.2 修订）：运行主题固定浅色，状态栏 / 导航栏透明并由 `MainActivity` 按 `WindowInsets`（系统栏 + 刘海 + 输入法）为内容区补内边距；启动页改用 `core-splashscreen` 兼容主题与居中的 `splash_logo`，不再使用会被拉伸的位图；桌面图标前景由 `source/tools/gen_android_icons.py` 从 `logo.png` 提取白色图形并收进 66dp 安全区；WebView 锁定 `textZoom=100`，页面使用 `100dvh` 与 `overflow-x: clip` 适配窄屏。
+
 ---
 
 ## 发布新版本与更新推送
 
 1. 修改应用源码中的 `APP_VERSION`（以及页脚/关于处显示的版本号），构建 Windows 与 Android 安装包；
-2. Android 安装包放入 `downloads/`；Windows 安装包在 GitHub 仓库 Releases 中新建对应标签（如 `v1.2.1`）并上传为附件（超过约 50 MB 的文件无法直接进入仓库）;
+2. Android 安装包放入 `downloads/`，并在 GitHub 仓库 Releases 中新建对应标签（如 `v1.2.1`），将 Windows 与 Android 安装包一并上传为附件（超过约 50 MB 的文件无法直接进入仓库）；
 3. 同步更新 `assets/config.js` 与 `download.html` 中的文件名、版本号、下载直链、大小与 SHA-256；
 4. 修改仓库根目录 `version.json` 的 `version`、`name`、`published_at`、`notes` 与 `download_url`（可保留当前 GitHub Pages 下载页地址）；
 5. 提交并推送。客户端下次启动时检测到版本号更高，会自动弹出更新说明并引导前往下载页。

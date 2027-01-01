@@ -3,9 +3,14 @@ package com.youshu.ledger;
 import com.getcapacitor.BridgeActivity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -15,22 +20,60 @@ import android.content.ContentValues;
 import android.provider.MediaStore;
 import android.os.Environment;
 import android.media.MediaScannerConnection;
+import androidx.annotation.NonNull;
+import androidx.core.graphics.Insets;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 public class MainActivity extends BridgeActivity {
+    /** 状态栏 / 导航栏留白区域底色：与网页顶栏白色一致 */
+    private static final int TOPBAR_BG = 0xFFFFFFFF;
+    /** 页面主背景色：与网页 :root --bg 一致 */
+    private static final int APP_BG = 0xFFF7F8FA;
+    /** 页面当前是否深色主题（由网页 applyTheme 通过 YoushuAndroid.setSystemBarsTheme 同步） */
+    private volatile boolean darkTheme = false;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setupSystemBars();
         try {
-            WebSettings ws = getBridge().getWebView().getSettings();
+            final WebView webView = getBridge().getWebView();
+            WebSettings ws = webView.getSettings();
             ws.setAllowFileAccessFromFileURLs(true);
             ws.setAllowUniversalAccessFromFileURLs(true);
-            getBridge().getWebView().addJavascriptInterface(new Object() {
+            // 屏幕适配：文本缩放固定 100%，系统「大号字体」不再把页面文字放大到撑破卡片 / 裁切内容
+            ws.setTextZoom(100);
+            // 严格按 viewport meta 以 1:1 CSS 像素排版，禁用双指缩放，避免页面被放大后只显示一半
+            ws.setUseWideViewPort(true);
+            ws.setLoadWithOverviewMode(true);
+            ws.setSupportZoom(false);
+            ws.setBuiltInZoomControls(false);
+            ws.setDisplayZoomControls(false);
+            webView.setBackgroundColor(TOPBAR_BG);
+            webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+            webView.addJavascriptInterface(new Object() {
                 @JavascriptInterface
                 public void exitApp() {
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
                             finishAffinity();
+                        }
+                    });
+                }
+
+                /** 网页切换浅色 / 深色主题时同步原生系统栏配色，避免深色页面顶部出现浅色条。 */
+                @JavascriptInterface
+                public void setSystemBarsTheme(final boolean dark) {
+                    if (dark == darkTheme) return;
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            applySystemBarsTheme(dark);
                         }
                     });
                 }
@@ -201,5 +244,92 @@ public class MainActivity extends BridgeActivity {
                 }
             }, "YoushuAndroid");
         } catch (Exception ignored) {}
+    }
+
+    /**
+     * 系统栏 / 刘海 / 输入法统一适配。
+     *
+     * 旧版问题：
+     *  - 运行主题继承 AppCompat 默认的 colorPrimaryDark（黑色），状态栏是一条黑色横条；
+     *  - 部分 Android 15/16 设备或厂商系统强制「边到边」时，WebView 直接顶到屏幕最上方，
+     *    页面顶栏被透明/黑色状态栏盖住，顶部内容被遮挡或看不见。
+     *
+     * 现在的策略：
+     *  - Android 11+ 主动开启边到边（透明状态栏、透明导航栏、浅色图标），把系统栏、刘海、
+     *    输入法的 inset 以 padding 形式加在内容根视图上：页面顶栏永远从状态栏正下方开始，
+     *    状态栏区域由白色容器底色填充（与顶栏同色，视觉上是顶栏的延伸，不再有黑边）；
+     *  - Android 10 及以下不开启边到边，保留系统自动占位，只把状态栏/导航栏染成浅色并改深色图标。
+     */
+    private void setupSystemBars() {
+        Window window = getWindow();
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowCompat.setDecorFitsSystemWindows(window, false);
+            window.setStatusBarColor(Color.TRANSPARENT);
+            window.setNavigationBarColor(Color.TRANSPARENT);
+            window.setStatusBarContrastEnforced(false);
+            window.setNavigationBarContrastEnforced(false);
+            WindowManager.LayoutParams lp = window.getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+            window.setAttributes(lp);
+
+            // 以 android.R.id.content（FrameLayout）作为安全区内缩容器：
+            // 它的 padding 会把整个页面（WebView）推到状态栏 / 导航栏 / 输入法之上
+            final View content = findViewById(android.R.id.content);
+            ViewCompat.setOnApplyWindowInsetsListener(content, new OnApplyWindowInsetsListener() {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                    Insets bars = insets.getInsets(
+                            WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+                    Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+                    int bottom = Math.max(bars.bottom, ime.bottom);
+                    if (v.getPaddingLeft() != bars.left || v.getPaddingTop() != bars.top
+                            || v.getPaddingRight() != bars.right || v.getPaddingBottom() != bottom) {
+                        v.setPadding(bars.left, bars.top, bars.right, bottom);
+                    }
+                    // 已自行消费，避免 WebView 再按系统栏重复留白（双重间距）
+                    return WindowInsetsCompat.CONSUMED;
+                }
+            });
+            ViewCompat.requestApplyInsets(content);
+        }
+        applySystemBarsTheme(darkTheme);
+    }
+
+    /** 按页面当前主题（浅色 / 深色）刷新状态栏、导航栏与留白区域底色。 */
+    private void applySystemBarsTheme(boolean dark) {
+        darkTheme = dark;
+        Window window = getWindow();
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
+        int barBg = dark ? 0xFF1D1D21 : TOPBAR_BG;
+        int pageBg = dark ? 0xFF131316 : APP_BG;
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            View content = findViewById(android.R.id.content);
+            if (content != null) {
+                content.setBackgroundColor(barBg);
+                if (content instanceof ViewGroup && ((ViewGroup) content).getChildCount() > 0) {
+                    ((ViewGroup) content).getChildAt(0).setBackgroundColor(barBg);
+                }
+            }
+            WebView web = getBridge() != null ? getBridge().getWebView() : null;
+            if (web != null) web.setBackgroundColor(dark ? pageBg : barBg);
+            controller.setAppearanceLightStatusBars(!dark);
+            controller.setAppearanceLightNavigationBars(!dark);
+        } else {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                window.setStatusBarColor(barBg);
+                controller.setAppearanceLightStatusBars(!dark);
+            } else {
+                window.setStatusBarColor(dark ? 0xFF1D1D21 : 0xFF1E293B);
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                window.setNavigationBarColor(pageBg);
+                controller.setAppearanceLightNavigationBars(!dark);
+            } else {
+                window.setNavigationBarColor(dark ? 0xFF131316 : 0xFF1E293B);
+            }
+        }
     }
 }

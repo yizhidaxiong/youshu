@@ -1,7 +1,7 @@
 window.YOUSHU_SITE = {
   version: 'v1.2',
   versionFull: '1.2.0',
-  releaseDate: '2026-12-26',
+  releaseDate: '2027-01-01',
   repo: 'yizhidaxiong/youshu',
   repoUrl: 'https://github.com/yizhidaxiong/youshu',
   pagesUrl: 'https://yizhidaxiong.github.io/youshu/',
@@ -20,9 +20,9 @@ window.YOUSHU_SITE = {
     android: {
       name: 'YouShu-Android-1.2.0.apk',
       label: 'Android 安装包',
-      size: '约 5.9 MB',
+      size: '约 4.8 MB',
       raw: 'https://raw.githubusercontent.com/yizhidaxiong/youshu/main/downloads/YouShu-Android-1.2.0.apk',
-      sha256: 'b91c5fc6628e1cf30b323e07ab454099aa0ee0f0a4ded1777ba817445d640e86'
+      sha256: '11dd8b744824bb0366ec73ca7d6a8768ce0ffb251caeeda9aff368709439d02b'
     },
     web: {
       name: 'index.html',

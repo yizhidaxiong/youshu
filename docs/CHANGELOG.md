@@ -1,5 +1,20 @@
 # 更新日志
 
+## v1.2.0 Android 显示适配修订（2027-01-01）
+
+> 版本号仍为 **1.2.0（v1.2）**，仅替换 Android 安装包 `YouShu-Android-1.2.0.apk`（约 4.8 MB，SHA-256 `11dd8b744824bb0366ec73ca7d6a8768ce0ffb251caeeda9aff368709439d02b`）；仓库 `downloads/`、GitHub Pages 下载页与 Release `v1.2.0` 附件同步更新。已安装旧版可直接覆盖安装，本机数据与登录状态保留。
+
+### 修复
+- **顶部异常黑边 / 顶部内容被遮挡**：Android 运行主题改为固定的浅色 NoActionBar 主题，状态栏与导航栏设为透明，由 `MainActivity` 通过 `WindowInsetsCompat`（系统栏 + 刘海 + 输入法）为页面内容区精确补内边距；深色 / 浅色主题切换时同步系统栏图标与留白底色，不再出现多余黑条或顶栏被盖住。
+- **桌面图标被裁切 / 缩放异常**：自适应图标前景改为从 `logo.png` 提取白色图形并居中放入 66dp 安全区（内容宽约 52dp），底色使用品牌蓝渐变背景层，任意启动器遮罩（圆 / 方 / 圆角方 / 水滴）都能完整显示。
+- **启动页拉伸与闪屏**：移除会被拉伸的 `drawable*/splash.png` 位图，改用 `core-splashscreen` 兼容主题与居中的 `splash_logo.png`。
+- **页面内容显示不全 / 裁切**：WebView 锁定 `textZoom=100` 并严格按 viewport 排版，系统「大号字体」不再撑破卡片；页面高度改用 `100dvh` 回退，`html, body` 增加 `overflow-x: clip`；窄屏顶栏操作按钮允许换行，库存售价允许换行且不再被省略号截断；键盘弹出时使用 `adjustResize` 避免遮挡输入框。
+
+### 同步
+- `assets/config.js`：Android 安装包体积改为约 4.8 MB，更新 SHA-256 与更新日期为 2027-01-01。
+- `version.json`：`notes` 增加本次 Android 修复说明（版本号不变，不触发同版本自动更新提示）。
+- `demo/index.html`、`source/app/有数-撸货记账.html` 同步页面适配样式；`source/android` 同步 `MainActivity.java`、`AndroidManifest.xml` 与图标生成脚本。
+
 ## v1.2.0（2026-12-26）
 
 ### 新增
